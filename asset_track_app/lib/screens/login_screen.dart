@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/auth_provider.dart';
+import '../widgets/fitted_text.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -69,8 +70,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: Theme.of(context).primaryColor,
                       ),
                       const SizedBox(height: 12),
-                      Text(
+                      FittedText(
                         'AssetTrack MVP',
+                        alignment: Alignment.center,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 24,
@@ -79,8 +81,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      Text(
+                      FittedText(
                         'Field Audit & Offline Outbox Sync',
+                        alignment: Alignment.center,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13,
@@ -97,8 +100,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(color: Colors.red[200]!),
                           ),
-                          child: Text(
+                          child: FittedText(
                             authProvider.errorMessage!,
+                            alignment: Alignment.centerLeft,
                             style: const TextStyle(
                               color: Colors.red,
                               fontSize: 13,
@@ -176,8 +180,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                     strokeWidth: 2,
                                   ),
                                 )
-                              : const Text(
+                              : const FittedText(
                                   'Sign In to AssetTrack',
+                                  alignment: Alignment.center,
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,

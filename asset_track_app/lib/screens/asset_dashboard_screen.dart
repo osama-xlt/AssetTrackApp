@@ -5,6 +5,7 @@ import '../data/local/app_database.dart';
 import '../data/sync/outbox_sync_manager.dart';
 import '../providers/asset_provider.dart';
 import '../providers/auth_provider.dart';
+import '../widgets/fitted_text.dart';
 
 class AssetDashboardScreen extends StatefulWidget {
   const AssetDashboardScreen({super.key});
@@ -44,7 +45,10 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('AssetTrack Dashboard'),
+        title: const FittedText(
+          'AssetTrack Dashboard',
+          alignment: Alignment.center,
+        ),
         elevation: 2,
         actions: [
           IconButton(
@@ -68,7 +72,10 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
             itemBuilder: (context) => [
               PopupMenuItem(
                 enabled: false,
-                child: Text('User: ${authProvider.userEmail ?? "Inspector"}'),
+                child: FittedText(
+                  'User: ${authProvider.userEmail ?? "Inspector"}',
+                  alignment: Alignment.centerLeft,
+                ),
               ),
               const PopupMenuDivider(),
               const PopupMenuItem(
@@ -77,7 +84,12 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
                   children: [
                     Icon(Icons.logout, color: Colors.redAccent),
                     SizedBox(width: 8),
-                    Text('Logout Session'),
+                    Expanded(
+                      child: FittedText(
+                        'Logout Session',
+                        alignment: Alignment.centerLeft,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -113,14 +125,16 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
                     const Icon(Icons.cloud_off, color: Colors.white),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: Text(
+                      child: FittedText(
                         '$pendingCount Outbox Audits Pending Sync${failedCount > 0 ? " ($failedCount failed retry)" : ""}',
+                        alignment: Alignment.centerLeft,
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
+                    const SizedBox(width: 8),
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
@@ -134,11 +148,17 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
                         outboxSyncManager.flushOutbox();
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text('Flushing Outbox queue to server...'),
+                            content: FittedText(
+                              'Flushing Outbox queue to server...',
+                              alignment: Alignment.centerLeft,
+                            ),
                           ),
                         );
                       },
-                      child: const Text('Sync Outbox'),
+                      child: const FittedText(
+                        'Sync Outbox',
+                        alignment: Alignment.center,
+                      ),
                     ),
                   ],
                 ),
@@ -187,7 +207,7 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
                 return Padding(
                   padding: const EdgeInsets.only(right: 8.0),
                   child: FilterChip(
-                    label: Text(status),
+                    label: FittedText(status, alignment: Alignment.center),
                     selected: isSelected,
                     onSelected: (selected) {
                       if (selected) {
@@ -217,8 +237,9 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
                     Icon(Icons.info_outline, color: Colors.blue[700], size: 20),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(
+                      child: FittedText(
                         assetProvider.syncError!,
+                        alignment: Alignment.centerLeft,
                         style: TextStyle(color: Colors.blue[900], fontSize: 13),
                       ),
                     ),
@@ -249,16 +270,18 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
                                 color: Colors.grey,
                               ),
                               SizedBox(height: 16),
-                              Text(
+                              FittedText(
                                 'No assigned assets found in local DB',
+                                alignment: Alignment.center,
                                 style: TextStyle(
                                   fontSize: 16,
                                   color: Colors.grey,
                                 ),
                               ),
                               SizedBox(height: 8),
-                              Text(
+                              FittedText(
                                 'Pull down to refresh or check search filter',
+                                alignment: Alignment.center,
                                 style: TextStyle(
                                   fontSize: 13,
                                   color: Colors.grey,
@@ -300,8 +323,9 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
                                         color: Colors.blueGrey[800],
                                         borderRadius: BorderRadius.circular(6),
                                       ),
-                                      child: Text(
+                                      child: FittedText(
                                         asset.tagCode,
+                                        alignment: Alignment.center,
                                         style: const TextStyle(
                                           color: Colors.white,
                                           fontWeight: FontWeight.bold,
@@ -320,8 +344,9 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
                                         borderRadius: BorderRadius.circular(12),
                                         border: Border.all(color: statusColor),
                                       ),
-                                      child: Text(
+                                      child: FittedText(
                                         asset.status,
+                                        alignment: Alignment.center,
                                         style: TextStyle(
                                           color: statusColor,
                                           fontWeight: FontWeight.bold,
@@ -332,8 +357,9 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
                                   ],
                                 ),
                                 const SizedBox(height: 10),
-                                Text(
+                                FittedText(
                                   asset.name,
+                                  alignment: Alignment.centerLeft,
                                   style: const TextStyle(
                                     fontSize: 17,
                                     fontWeight: FontWeight.bold,
@@ -344,13 +370,17 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      'Audited: ${asset.formattedUpdatedAt}',
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: Colors.grey[600],
+                                    Expanded(
+                                      child: FittedText(
+                                        'Audited: ${asset.formattedUpdatedAt}',
+                                        alignment: Alignment.centerLeft,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.grey[600],
+                                        ),
                                       ),
                                     ),
+                                    const SizedBox(width: 8),
                                     ElevatedButton.icon(
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor:
@@ -366,7 +396,10 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
                                         Icons.assignment_add,
                                         size: 18,
                                       ),
-                                      label: const Text('Record Audit'),
+                                      label: const FittedText(
+                                        'Record Audit',
+                                        alignment: Alignment.center,
+                                      ),
                                       onPressed: () {
                                         Navigator.of(context).pushNamed(
                                           '/audit-capture',
@@ -390,7 +423,10 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
         backgroundColor: Theme.of(context).primaryColor,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add_a_photo),
-        label: const Text('New Audit'),
+        label: const FittedText(
+          'New Audit',
+          alignment: Alignment.center,
+        ),
         onPressed: () {
           Navigator.of(context).pushNamed('/audit-capture');
         },

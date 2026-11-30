@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../data/local/app_database.dart';
 import '../providers/asset_provider.dart';
 import '../providers/audit_provider.dart';
+import '../widgets/fitted_text.dart';
 
 class AuditCaptureScreen extends StatefulWidget {
   const AuditCaptureScreen({super.key});
@@ -86,7 +87,10 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
     if (success) {
       messenger.showSnackBar(
         const SnackBar(
-          content: Text('Audit recorded to Offline Outbox (PENDING sync)'),
+          content: FittedText(
+            'Audit recorded to Offline Outbox (PENDING sync)',
+            alignment: Alignment.centerLeft,
+          ),
           backgroundColor: Colors.green,
         ),
       );
@@ -94,7 +98,10 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
     } else {
       messenger.showSnackBar(
         const SnackBar(
-          content: Text('Failed to save audit to local Outbox'),
+          content: FittedText(
+            'Failed to save audit to local Outbox',
+            alignment: Alignment.centerLeft,
+          ),
           backgroundColor: Colors.redAccent,
         ),
       );
@@ -142,8 +149,9 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
                     color: Colors.blueGrey[800],
                     borderRadius: BorderRadius.circular(6),
                   ),
-                  child: Text(
+                  child: FittedText(
                     asset.tagCode,
+                    alignment: Alignment.center,
                     style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
@@ -162,8 +170,9 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: statusColor),
                   ),
-                  child: Text(
+                  child: FittedText(
                     asset.status,
+                    alignment: Alignment.center,
                     style: TextStyle(
                       color: statusColor,
                       fontWeight: FontWeight.bold,
@@ -174,16 +183,18 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
               ],
             ),
             const SizedBox(height: 10),
-            Text(
+            FittedText(
               asset.name,
+              alignment: Alignment.centerLeft,
               style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.bold,
               ),
             ),
             const Divider(height: 20),
-            Text(
+            FittedText(
               'Last Audited: ${asset.formattedUpdatedAt}',
+              alignment: Alignment.centerLeft,
               style: TextStyle(
                 fontSize: 12,
                 color: Colors.grey[700],
@@ -201,7 +212,13 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
     final auditProvider = Provider.of<AuditProvider>(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Record Asset Audit'), elevation: 2),
+      appBar: AppBar(
+        title: const FittedText(
+          'Record Asset Audit',
+          alignment: Alignment.center,
+        ),
+        elevation: 2,
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20.0),
         child: Form(
@@ -210,12 +227,14 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Asset Selection Header
-              const Text(
+              const FittedText(
                 '1. Select Physical Asset',
+                alignment: Alignment.centerLeft,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 10),
               DropdownButtonFormField<Asset>(
+                isExpanded: true,
                 initialValue: _selectedAsset,
                 decoration: const InputDecoration(
                   labelText: 'Assigned Asset',
@@ -225,9 +244,9 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
                 items: assetProvider.assets.map((asset) {
                   return DropdownMenuItem<Asset>(
                     value: asset,
-                    child: Text(
+                    child: FittedText(
                       '${asset.name} (${asset.tagCode})',
-                      overflow: TextOverflow.ellipsis,
+                      alignment: Alignment.centerLeft,
                     ),
                   );
                 }).toList(),
@@ -259,8 +278,9 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
               const SizedBox(height: 24),
 
               // Condition Status Selection
-              const Text(
+              const FittedText(
                 '2. Condition Status',
+                alignment: Alignment.centerLeft,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 10),
@@ -284,8 +304,9 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
                       color = Colors.red;
                   }
                   return ChoiceChip(
-                    label: Text(
+                    label: FittedText(
                       rating,
+                      alignment: Alignment.center,
                       style: TextStyle(
                         color: isSelected ? Colors.white : color,
                         fontWeight: FontWeight.bold,
@@ -307,8 +328,9 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
               const SizedBox(height: 24),
 
               // Photo Evidence Capture
-              const Text(
+              const FittedText(
                 '3. Photo Evidence & Optimization',
+                alignment: Alignment.centerLeft,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 10),
@@ -319,7 +341,12 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
                     children: [
                       CircularProgressIndicator(),
                       SizedBox(width: 16),
-                      Text('Compressing camera photo for fast upload...'),
+                      Expanded(
+                        child: FittedText(
+                          'Compressing camera photo for fast upload...',
+                          alignment: Alignment.centerLeft,
+                        ),
+                      ),
                     ],
                   ),
                 )
@@ -355,8 +382,9 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
                       ],
                     ),
                     const SizedBox(height: 6),
-                    Text(
+                    FittedText(
                       'Optimized Image Size: ${(auditProvider.capturedPhoto!.lengthSync() / 1024).toStringAsFixed(1)} KB',
+                      alignment: Alignment.centerLeft,
                       style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                     ),
                   ],
@@ -370,7 +398,10 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
                           padding: const EdgeInsets.symmetric(vertical: 12),
                         ),
                         icon: const Icon(Icons.camera_alt),
-                        label: const Text('Take Photo'),
+                        label: const FittedText(
+                          'Take Photo',
+                          alignment: Alignment.center,
+                        ),
                         onPressed: () async {
                           final ok =
                               await auditProvider.pickPhoto(ImageSource.camera);
@@ -379,7 +410,10 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
                               context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text(auditProvider.photoError!),
+                                content: FittedText(
+                                  auditProvider.photoError!,
+                                  alignment: Alignment.centerLeft,
+                                ),
                                 backgroundColor: Colors.redAccent,
                               ),
                             );
@@ -394,7 +428,10 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
                           padding: const EdgeInsets.symmetric(vertical: 12),
                         ),
                         icon: const Icon(Icons.photo_library),
-                        label: const Text('Gallery'),
+                        label: const FittedText(
+                          'Gallery',
+                          alignment: Alignment.center,
+                        ),
                         onPressed: () async {
                           final ok = await auditProvider
                               .pickPhoto(ImageSource.gallery);
@@ -403,7 +440,10 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
                               context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text(auditProvider.photoError!),
+                                content: FittedText(
+                                  auditProvider.photoError!,
+                                  alignment: Alignment.centerLeft,
+                                ),
                                 backgroundColor: Colors.redAccent,
                               ),
                             );
@@ -416,8 +456,9 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
               const SizedBox(height: 24),
 
               // GPS Location Section
-              const Text(
+              const FittedText(
                 '4. GPS Location Tagging',
+                alignment: Alignment.centerLeft,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 10),
@@ -440,9 +481,10 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: Text(
+                      child: FittedText(
                         auditProvider.locationStatus ??
                             'Tap button to acquire GPS coordinates',
+                        alignment: Alignment.centerLeft,
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
@@ -467,8 +509,9 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
               const SizedBox(height: 24),
 
               // Inspection Notes
-              const Text(
+              const FittedText(
                 '5. Inspection Notes',
+                alignment: Alignment.centerLeft,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 10),
@@ -505,8 +548,9 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
                             strokeWidth: 2,
                           ),
                         )
-                      : const Text(
+                      : const FittedText(
                           'Submit Audit to Offline Outbox',
+                          alignment: Alignment.center,
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
