@@ -183,7 +183,7 @@ class _AuditCaptureScreenState extends State<AuditCaptureScreen> {
             ),
             const Divider(height: 20),
             Text(
-              'Last Updated: ${asset.formattedUpdatedAt}',
+              'Last Audited: ${asset.formattedUpdatedAt}',
               style: TextStyle(
                 fontSize: 12,
                 color: Colors.grey[700],

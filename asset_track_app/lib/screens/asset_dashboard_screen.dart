@@ -345,7 +345,7 @@ class _AssetDashboardScreenState extends State<AssetDashboardScreen> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Updated: ${asset.formattedUpdatedAt}',
+                                      'Audited: ${asset.formattedUpdatedAt}',
                                       style: TextStyle(
                                         fontSize: 12,
                                         color: Colors.grey[600],
