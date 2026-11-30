@@ -175,7 +175,7 @@ class ApiClient {
             }
 
             return Asset(
-              id: (json['assetId'] ?? '').toString(),
+              id: (json['id'] ?? '').toString(),
               tagCode: (json['serialTag'] ?? '').toString(),
               name: (json['name'] ?? '').toString(),
               status: (json['status'] ?? 'ACTIVE').toString(),
