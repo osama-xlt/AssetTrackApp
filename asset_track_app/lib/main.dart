@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data/local/app_database.dart';
 import 'data/remote/api_client.dart';
@@ -23,6 +24,8 @@ void main() async {
     apiClient: apiClient,
   );
 
+  await _clearKeychainOnFreshInstall(authService);
+
   runApp(
     AssetTrackApp(
       database: database,
@@ -31,6 +34,16 @@ void main() async {
       outboxSyncManager: outboxSyncManager,
     ),
   );
+}
+
+Future<void> _clearKeychainOnFreshInstall(AuthService authService) async {
+  const firstRunKey = 'has_run_before';
+  final prefs = await SharedPreferences.getInstance();
+
+  if (prefs.getBool(firstRunKey) != true) {
+    await authService.clearSession();
+    await prefs.setBool(firstRunKey, true);
+  }
 }
 
 class AssetTrackApp extends StatelessWidget {
