@@ -56,8 +56,11 @@ class AssetTrackApp extends StatelessWidget {
         Provider<ApiClient>.value(value: apiClient),
         Provider<OutboxSyncManager>.value(value: outboxSyncManager),
         ChangeNotifierProvider(
-          create: (_) =>
-              AuthProvider(authService: authService, apiClient: apiClient),
+          create: (_) => AuthProvider(
+            authService: authService,
+            apiClient: apiClient,
+            database: database,
+          ),
         ),
         ChangeNotifierProvider(
           create: (_) =>

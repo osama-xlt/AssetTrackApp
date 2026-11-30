@@ -50,6 +50,12 @@ class AppDatabase extends _$AppDatabase {
   @override
   int get schemaVersion => 1;
 
+  // Clear all local SQLite data on user logout
+  Future<void> clearAllData() async {
+    await delete(assets).go();
+    await delete(auditOutbox).go();
+  }
+
   // Assets Queries
   Stream<List<Asset>> watchAllAssets() {
     return (select(
